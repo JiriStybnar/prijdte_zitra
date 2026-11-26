@@ -104,6 +104,22 @@ window.PrijdteZitra.Sprites = (function () {
     ]);
   }
 
+  function drawPlayerPensioner(ctx, frame) {
+    const b = frame ? 1 : 0;
+    paint(ctx, [
+      ["sh", 8, 27, 16, 3],
+      ["ol", 10, 23 + (frame ? 0 : 1), 4, 5], ["ol", 16, 23 + (frame ? 1 : 0), 4, 5],
+      ["ol", 8, 13 + b, 14, 12], ["bl", 9, 14 + b, 12, 10], ["wlDk", 14, 14 + b, 3, 10],
+      ["blHi", 9, 14 + b, 5, 2], ["goldHi", 15, 16 + b, 1, 1], ["goldHi", 15, 19 + b, 1, 1],
+      ["ol", 7, 11 + b, 14, 3], ["red", 8, 12 + b, 12, 2], ["redHi", 8, 12 + b, 5, 1],
+      ["red", 5, 13 + b, 3, 5], ["redDk", 5, 17 + b, 3, 1],
+      ["ol", 21, 14, 5, 14 - b], ["goldHi", 22, 14, 3, 3], ["gold", 23, 16, 2, 11 - b], ["goldDk", 23, 25 - b, 2, 2],
+      ["ol", 9, 5 + b, 11, 9], ["sk", 10, 7 + b, 9, 6], ["skSh", 17, 8 + b, 2, 5],
+      ["ol", 8, 3 + b, 13, 4], ["plDk", 9, 4 + b, 11, 3], ["plMid", 9, 4 + b, 5, 1], ["goldHi", 16, 4 + b, 2, 2],
+      ["ol", 11, 9 + b, 3, 2], ["ol", 15, 9 + b, 3, 2], ["goldHi", 11, 8 + b, 7, 1], ["ppHi", 12, 9 + b, 1, 1], ["ppHi", 16, 9 + b, 1, 1]
+    ]);
+  }
+
   function drawGuard(ctx, frame) {
     const b = frame ? 1 : 0;
     paint(ctx, [
@@ -199,7 +215,7 @@ window.PrijdteZitra.Sprites = (function () {
 
   const ARTISTS = {
     floor: drawFloor, wall: drawWall, desk: drawDesk, form: drawForm,
-    player: drawPlayer, player_citizen: drawPlayer, player_lawyer: drawLawyer, player_pensioner: drawPensioner,
+    player: drawPlayer, player_citizen: drawPlayer, player_lawyer: drawLawyer, player_pensioner: drawPlayerPensioner,
     pensioner: drawPensioner, guard: drawGuard, boss: drawBoss,
     elevator_locked: function (c) { drawElevator(c, false); },
     elevator_open: function (c) { drawElevator(c, true); },

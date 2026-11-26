@@ -8,7 +8,7 @@ window.PrijdteZitra.Game = (function () {
     coffee: { label: "+5 Trp.", color: "#6ee7b7", log: "Káva: +5 trpělivosti!", apply: function () { state.patience = Math.min(state.maxPatience, state.patience + 5); updateHud(); } }, cookie: { label: "+1 Útok", color: "#f4b966", log: "Sušenka: +1 útok do konce patra!", apply: function () { state.bonusAtk += 1; } },
     stamp: { label: "2x Útok!", color: "#ff6b6b", log: "Razítko: příští útok udělá dvojnásobné poškození!", apply: function () { state.doubleNext = true; } }, gold_stamp: { label: "Zlaté razítko!", color: "#ffd700", log: "Získali jste Zlaté razítko! Výtah je odemčen.", apply: function () { state.hasGoldStamp = true; state.elevatorOpen = true; } }
   };
-  const ENEMY_TYPES = { pensioner: { name: "Důchodce", sprite: "pensioner", hp: 3, atk: 1, stepMod: 2 }, guard: { name: "Ochranka", sprite: "guard", hp: 4, atk: 2, stepMod: 1 }, boss: { name: "Ing. Šiml", sprite: "boss", hp: 25, atk: 2, stepMod: 1 } };
+  const ENEMY_TYPES = { pensioner: { name: "Důchodce", sprite: "pensioner", hp: 3, atk: 1, stepMod: 2 }, guard: { name: "Ochranka", sprite: "guard", hp: 4, atk: 2, stepMod: 1 }, boss: { name: "Ing. Šiml", sprite: "boss", hp: 12, atk: 1, stepMod: 1 } };
   const state = {
     characterId: "citizen", maxPatience: 12, patience: 12, playerBaseDmg: 2, playerSprite: "player_citizen", hasShield: false, floor: 1, floorForms: 0, requiredForms: 3, bonusAtk: 0,
     doubleNext: false, hasGoldStamp: false, turn: 0, animTime: 0, running: false, ended: false, grid: [], enemies: [], forms: [], boosts: [], aoeTiles: [], elevator: { x: 13, y: 9 }, elevatorOpen: false, popups: [], particles: [], shakeTimer: 0
@@ -79,7 +79,7 @@ window.PrijdteZitra.Game = (function () {
     const spots = open.filter(function (s) { return s.dist >= 5; }); state.enemies = [];
     if (state.floor === FLOORS) {
       const bSpot = spots.shift() || { x: 7, y: 5 }; state.enemies.push(createEnemy("boss", bSpot.x, bSpot.y));
-      for (let i = 0; i < 2 && spots.length > 0; i++) state.enemies.push(createEnemy("guard", spots[i].x, spots[i].y));
+      for (let i = 0; i < 1 && spots.length > 0; i++) state.enemies.push(createEnemy("guard", spots[i].x, spots[i].y));
     } else {
       const total = Math.min(7, 2 + Math.floor(state.floor * 0.52)), guardRatio = Math.min(0.8, 0.2 + (state.floor - 1) * 0.06), guardsCount = Math.round(total * guardRatio);
       for (let i = 0; i < total && i < spots.length; i++) state.enemies.push(createEnemy(i < guardsCount ? "guard" : "pensioner", spots[i].x, spots[i].y));
@@ -121,13 +121,13 @@ window.PrijdteZitra.Game = (function () {
         if (state.characterId === "citizen" && state.hasShield) {
           state.hasShield = false; addPopup(player.x, player.y, "Štít!", "#52c478"); setLog("Euroobal zachránil situaci před plošným útokem Ing. Šimla!");
         } else {
-          state.patience = Math.max(0, state.patience - 3); updateHud(); addPopup(player.x, player.y, "-3", "#ff2222");
-          setLog("Zásah úředním razidlem Ing. Šimla (-3 trpělivosti)!");
+          state.patience = Math.max(0, state.patience - 2); updateHud(); addPopup(player.x, player.y, "-2", "#ff2222");
+          setLog("Zásah úředním razidlem Ing. Šimla (-2 trpělivosti)!");
           if (state.patience <= 0) { state.ended = true; window.PrijdteZitra.Audio.playGameOver(); finishWith(onGameOver); return; }
         }
       }
     }
-    if (boss.bossTurns % 3 === 0) {
+    if (boss.bossTurns % 5 === 0) {
       const area = [];
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         const tx = player.x + dx, ty = player.y + dy;
