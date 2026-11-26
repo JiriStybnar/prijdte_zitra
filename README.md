@@ -79,7 +79,7 @@ Před zahájením hry si můžete v menu **Postavy** zvolit žadatele:
 - **10 pater úřadu:** Na každém patře posbírejte všechny formuláře (3 až 5 podle patra), čímž se odemkne výtah do dalšího patra.
 - **Nepřátelé:** Důchodci (pomalí, hýbou se ob tah) a nekompromisní Ochranka (rychlá, hýbe se každý tah).
 - **Boosty na mapě:** Káva (+5 trpělivosti), Sušenka (+1 útok do konce patra) a Razítko (příští úder způsobí dvojnásobné poškození).
-- **Finální boss (10. patro):** Ředitel Ing. Šiml (25 životů), který každé 3 tahy zaměří plošné razidlo (3×3 pole s varováním). Po jeho porážce získáte Zlaté razítko nutné k finálnímu schválení žádosti.
+- **Finální boss (10. patro):** Ředitel Ing. Šiml (12 životů), který každých 5 tahů zaměří plošné razidlo (3×3 pole s varováním). Po jeho porážce získáte Zlaté razítko nutné k finálnímu schválení žádosti.
 
 ---
 
@@ -124,4 +124,4 @@ Pro ověření správné funkčnosti hry na jakémkoliv zařízení projděte n�
 
 7. **Konec hry a výhra / prohra:**
    - **Krok A (Prohra):** Nechte klesnout Trpělivost na 0. Zobrazí se obrazovka s úředním odmítnutím „Přijďte zítra.“ a dosaženým patrem.
-   - **Krok B (Výhra na 10. patře):** Na 10. patře porazte ředitele Ing. Šimla (30 HP, pozor na červeně vyznačený 3×3 útok každé 3 tahy), seberte Zlaté razítko a vstupte do výtahu. Zobrazí se vítězná obrazovka „SCHVÁLENO“.
+   - **Krok B (Výhra na 10. patře):** Na 10. patře porazte ředitele Ing. Šimla (12 HP, pozor na červeně vyznačený 3×3 útok každých 5 tahů), seberte Zlaté razítko a vstupte do výtahu. Zobrazí se vítězná obrazovka „SCHVÁLENO“.
