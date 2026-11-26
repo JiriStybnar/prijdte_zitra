@@ -1,0 +1,23 @@
+{
+  "name": "prijdte-zitra",
+  "version": "1.0.0",
+  "description": "Přijďte zítra - 2D roguelike hra na téma úřadů a byrokracie",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . prijdte-zitra --platform=win32 --arch=x64 --out=dist --overwrite"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-packager": "^17.1.2"
+  },
+  "keywords": [
+    "roguelike",
+    "game",
+    "pixel-art",
+    "bureaucracy",
+    "electron"
+  ],
+  "author": "",
+  "license": "MIT"
+}

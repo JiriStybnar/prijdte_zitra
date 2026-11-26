@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Přijďte zítra</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <!-- Animované pozadí úřední chodby a poletujících formulářů -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <main id="app">
+    <!-- Hlavní menu -->
+    <section id="screen-menu" class="screen active" aria-label="Hlavní menu">
+      <div class="menu-card">
+        <div class="title-block">
+          <p class="doc-header">MINISTERSTVO NEKONEČNÝCH ŘÍZENÍ</p>
+          <h1 class="game-title">PŘIJĎTE<br>ZÍTRA</h1>
+          <div class="stamp" aria-label="Razítko číslo jednací 404 lomeno 2026">Č.J. 404/2026</div>
+        </div>
+
+        <nav class="menu-nav" aria-label="Hlavní navigace">
+          <button type="button" class="btn btn-primary" data-action="start">Nová žádost</button>
+          <button type="button" class="btn" data-screen="characters">Postavy</button>
+          <button type="button" class="btn" data-screen="controls">Ovládání</button>
+          <button type="button" class="btn" id="btn-fullscreen">Celá obrazovka</button>
+          <button type="button" class="btn btn-danger" data-action="quit">Konec</button>
+        </nav>
+
+        <footer class="menu-footer">
+          <span>Úřední hodiny: nepřetržitě</span>
+          <span>10 pater • Tahová • Permadeath</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Obrazovka postav -->
+    <section id="screen-characters" class="screen" aria-label="Postavy">
+      <div class="panel panel-wide">
+        <h2 class="panel-title">VÝBĚR ŽADATELE</h2>
+        <div id="character-cards" class="character-cards"></div>
+        <div class="panel-actions">
+          <button type="button" class="btn" data-screen="menu">Zpět do menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Obrazovka ovládání -->
+    <section id="screen-controls" class="screen" aria-label="Ovládání">
+      <div class="panel">
+        <h2 class="panel-title">OVLÁDÁNÍ</h2>
+        <ul class="controls-list">
+          <li><kbd>W A S D</kbd> / <kbd>Šipky</kbd><span>Pohyb po chodbách úřadu (1 tah)</span></li>
+          <li><kbd>Mezerník</kbd><span>Počkat ve frontě (1 tah)</span></li>
+          <li><kbd>Myš</kbd><span>Kliknutím na sousední pole pohyb / útok</span></li>
+          <li><kbd>F11</kbd><span>Přepnout režim celé obrazovky</span></li>
+          <li><kbd>Esc</kbd><span>Návrat do hlavního menu</span></li>
+        </ul>
+        <div class="panel-actions">
+          <button type="button" class="btn" data-screen="menu">Zpět do menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Herní obrazovka -->
+    <section id="screen-game" class="screen" aria-label="Herní plocha">
+      <header class="hud-bar">
+        <div class="hud-stats">
+          <div class="hud-item">
+            <span class="hud-label">Žadatel</span>
+            <span id="hud-character" class="hud-value">Zkušený občan</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Patro</span>
+            <span id="hud-floor" class="hud-value">1 / 10</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Trpělivost</span>
+            <span id="hud-patience" class="hud-value">10 / 10</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Formuláře</span>
+            <span id="hud-forms" class="hud-value">0 / 3</span>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button type="button" id="btn-mute" class="btn btn-small" title="Ztlumit zvuk">Zvuk: ZAP</button>
+          <button type="button" class="btn btn-small" data-screen="menu">Menu</button>
+        </div>
+      </header>
+
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="720" height="528"></canvas>
+      </div>
+
+      <p id="game-log" class="game-log" aria-live="polite">1. patro: Seberte 3 formuláře a najděte výtah.</p>
+    </section>
+
+    <!-- Obrazovka konce hry -->
+    <section id="screen-gameover" class="screen" aria-label="Konec hry">
+      <div class="panel">
+        <h2 class="panel-title">ZAMÍTNUTO</h2>
+        <p id="gameover-reason" class="panel-empty">Přijďte zítra.</p>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-primary" data-action="start">Znovu</button>
+          <button type="button" class="btn" data-screen="menu">Hlavní menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Obrazovka vítězství po 10. patře -->
+    <section id="screen-victory" class="screen" aria-label="Schváleno">
+      <div class="panel">
+        <h2 class="panel-title">SCHVÁLENO</h2>
+        <div class="stamp stamp-approved" aria-label="Razítko schváleno">SCHVÁLENO • Č.J. 200/2026</div>
+        <p class="panel-empty">Prošli jste všech 10 pater a porazili Ing. Šimla. Vaše žádost byla konečně vyřízena!</p>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-primary" data-action="start">Nová žádost</button>
+          <button type="button" class="btn" data-screen="menu">Hlavní menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Obrazovka po stisknutí Konec -->
+    <section id="screen-exit" class="screen" aria-label="Ukončení">
+      <div class="panel">
+        <h2 class="panel-title">ÚŘAD UZAVŘEN</h2>
+        <p class="panel-empty">Spis byl uložen do archivu. Kartu prohlížeče můžete zavřít.</p>
+        <div class="panel-actions">
+          <button type="button" class="btn" data-screen="menu">Znovu otevřít</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="src/characters.js"></script>
+  <script defer src="src/sprites.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/game.js"></script>
+  <script defer src="src/main.js"></script>
+</body>
+</html>
